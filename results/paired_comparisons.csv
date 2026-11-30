@@ -1,0 +1,9 @@
+question,model_a,model_b,R2_a_minus_b,ci_low,ci_high,share_of_resamples_a_better
+Does weather add to anomaly history? (RNN),RNN (GRU): weather + anomaly history,RNN (LSTM): anomaly history only,-0.08154172859714441,-0.13214527321971314,-0.032824592226715396,0.0
+Does weather add to anomaly history? (ridge),ridge window: weather + anomaly history,ridge window: anomaly history only,-0.000321117140446205,-0.05590666155467844,0.04958375965269287,0.4455
+Does weather alone beat the trend? (RNN),RNN (GRU): weather only,trend only (z = 0),-0.0030659775979512793,-0.01823353381499428,0.006716183669363874,0.2745
+Does weather alone beat the trend? (ridge),ridge window: weather only,trend only (z = 0),0.018775246083427635,0.009375270391964995,0.03171476805603829,0.9995
+"RNN vs ridge, same inputs (weather + history)",RNN (GRU): weather + anomaly history,ridge window: weather + anomaly history,-0.052817920829092015,-0.19721476490253656,0.08657142522927178,0.225
+"RNN vs ridge, same inputs (history only)",RNN (LSTM): anomaly history only,ridge window: anomaly history only,0.02840269062760619,-0.12562598778737882,0.18253375432628097,0.5595
+"RNN vs gradient boosting, same inputs",RNN (GRU): weather + anomaly history,gradient boosting window: weather + anomaly history,-0.04958510659478257,-0.10827424930301248,0.0065321370089548815,0.0475
+Main RNN with vs without rainfall,RNN (GRU): weather + anomaly history,RNN (GRU): main without rainfall,-0.003051634891194676,-0.01569133416424399,0.007915932736106851,0.2825

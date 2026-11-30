@@ -1,0 +1,8 @@
+{
+  "flagged": {
+    "median area >= 1,000 ha": 23,
+    "median area < 1,000 ha": 21
+  },
+  "test_rows_small_series": 124,
+  "test_rows": 924
+}
