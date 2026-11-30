@@ -90,29 +90,6 @@ Trend baselines and standardisation statistics come from training years only. Ar
 
 ---
 
-## Headline results
-
-Test R², with 95% bootstrap intervals where reported:
-
-| Model | Inputs | Test R² |
-| --- | --- | --- |
-| LSTM | Anomaly history only | **0.191** (0.104, 0.283) |
-| Ridge | Weather + history | 0.162 |
-| Gradient boosting | Weather + history | 0.159 |
-| RNN | Weather + history | 0.110 (0.062, 0.158) |
-| Ridge | Weather only | 0.005 |
-| Trend only | — | −0.014 |
-| RNN | Weather only | −0.017 (−0.060, 0.004) |
-| Last year's anomaly | — | −0.217 |
-
-Adding weather to the recurrent model **lowers** its R² by 0.082 (−0.132, −0.033); no bootstrap resample out of 2,000 favours including it. Full paired comparisons are in `results/paired_comparisons.csv`.
- 
-Permutation importance tells the same story: shuffling past anomalies raises test error by 20.1% (s.d. 1.3), of which 14.1 points come from the preceding year alone, while shuffling any single weather variable changes error by between −0.5% and +0.6% — inside shuffle noise.
- 
-The weather-only network's training history is worth noting. With `patience=60` and `max_epochs=400`, every one of its ten seeds reached its best validation loss within the first four epochs (see `best_epochs` under `RNN (GRU): weather only` in `results/run_info.json`). The model trained sixty-plus further epochs on each seed without improving. It is not undertrained; there is nothing in the inputs for it to fit.
- 
-The 2024 crop year is the clearest single case. Mean observed anomaly was −0.319, roughly three times any other test year, and contemporary reporting attributed the shortfall to a prolonged El Niño. The weather-only models predicted −0.074 (ridge) and −0.035 (RNN). Per-year figures are in `results/test_metrics_by_year.csv`.
-
 ## Reproducing
  
 ```bash
